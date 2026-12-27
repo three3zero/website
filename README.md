@@ -1,6 +1,6 @@
 # Three Three Zero website
 
-Static site for [Three Three Zero](https://www.threethreezero.com), built with [Zola](https://www.getzola.org/).
+Static site for [Three Three Zero](https://threethreezero.com), built with [Zola](https://www.getzola.org/).
 Plain HTML and CSS, self-hosted fonts, no third-party requests at runtime. The only JavaScript is the
 small light/dark theme toggle.
 
@@ -49,6 +49,7 @@ static/css/site.css         site styles
 static/css/highlight.css    maps syntax-highlighting classes to theme colours
 highlight/                  three-colour highlighting theme (keywords, comments, text)
 static/fonts/               Newsreader, Inter, JetBrains Mono (OFL, latin subset)
+static/llms.txt             summary of the site for AI tools, kept by hand: add new pages here
 ```
 
 ## Adding a post

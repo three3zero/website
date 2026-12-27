@@ -1,0 +1,17 @@
+# Three Three Zero
+
+> Engineering for financial technology. Secure, scalable software for exchange and banking clients.
+
+Three Three Zero is operated by 3304813 Nova Scotia Ltd. in Nova Scotia, Canada.
+
+What we do:
+
+- Systems in Rust: services where correctness and latency both matter, written to be read and audited.
+- Event-driven platforms: Kafka-based pipelines for order flow, ledgers, and reconciliation.
+- Infrastructure: Kubernetes and Terraform, built to be reproducible and to fail in small pieces.
+- Security by default: threat modelling and review as part of delivery, not a step after it.
+
+## Pages
+
+- [Home](https://threethreezero.com/): who we are and what we do
+- [Contact](https://threethreezero.com/#contact): write to info@threethreezero.com with a short description of your problem
