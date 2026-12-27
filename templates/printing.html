@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description or config.description }}{% endblock description %}
+{% block nav_printing %} aria-current="page"{% endblock nav_printing %}
+
+{% block content %}
+{%- set home = get_section(path="_index.md") %}
+{%- set email = home.extra.contact_email %}
+{%- set forms = config.extra.forms %}
+{%- set e = page.extra %}
+<section class="page-intro" aria-labelledby="page-title">
+  <h1 id="page-title">{{ page.title }}</h1>
+  <p class="lede">{{ e.intro }}</p>
+</section>
+
+<section class="form-section">
+  {%- if forms.api_url and forms.turnstile_site_key %}
+  <form class="form" method="post" data-print-form
+        data-endpoint="{{ forms.api_url }}/print-requests"
+        data-sitekey="{{ forms.turnstile_site_key }}"
+        data-action="print"
+        data-max-mb="{{ e.max_upload_mb }}">
+    <label class="field">
+      <span>Name</span>
+      <input name="name" type="text" autocomplete="name" maxlength="100" required>
+    </label>
+    <label class="field">
+      <span>Email</span>
+      <input name="email" type="email" autocomplete="email" maxlength="254" required>
+    </label>
+    <label class="field">
+      <span>Phone (optional)</span>
+      <input name="phone" type="tel" autocomplete="tel" maxlength="30">
+    </label>
+    <label class="field">
+      <span>Postal code</span>
+      <input name="postal_code" type="text" autocomplete="postal-code" minlength="3" maxlength="10" required>
+    </label>
+    <fieldset class="choices">
+      <legend>Process</legend>
+      <label><input type="radio" name="process" value="fdm" required> FDM</label>
+      <label><input type="radio" name="process" value="resin"> Resin</label>
+    </fieldset>
+    <label class="field">
+      <span>Model file: STL or 3MF, up to {{ e.max_upload_mb }} MB</span>
+      <input name="model" type="file" accept=".stl,.3mf" required>
+    </label>
+    <label class="field">
+      <span>What do you need? Quantity, size, colour, material</span>
+      <textarea name="description" rows="6" maxlength="2000" required></textarea>
+    </label>
+    <div class="turnstile" data-turnstile></div>
+    <button class="button" type="submit" disabled>Request a quote</button>
+    <p class="form-status" data-form-status role="status"></p>
+  </form>
+  <noscript><p class="form-note">The form needs JavaScript. Email <a href="mailto:{{ email }}">{{ email }}</a> instead.</p></noscript>
+  <p class="form-note">Files and details are deleted after {{ e.retention_days }} days. This form is protected by Cloudflare Turnstile.</p>
+  {%- else %}
+  <p class="form-note">Online requests aren't open yet. Email <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+  {%- endif %}
+</section>
+{% endblock content %}
+
+{% block scripts %}
+{%- if config.extra.forms.api_url and config.extra.forms.turnstile_site_key %}
+<script type="module" src="{{ get_url(path='js/printing.js', trailing_slash=false, cachebust=true) }}"></script>
+{%- endif %}
+{% endblock scripts %}

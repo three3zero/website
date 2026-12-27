@@ -389,6 +389,25 @@ button {
 .field textarea {
   resize: vertical;
 }
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+}
+.choices legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+.choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+}
 .turnstile {
   min-height: 65px; /* reserve the widget's height to avoid a layout shift */
 }

@@ -58,6 +58,9 @@ static/llms.txt             summary of the site for AI tools, kept by hand: add 
 After deploying it, set `api_url` and `turnstile_site_key` under `[extra.forms]` in `config.toml`. Until
 then the page offers an email link. `static/js/forms.js` holds the parts any form page can reuse.
 
+`/3d-printing/` uses the same settings and uploads the model file straight to S3. Its size limit and
+retention in `content/3d-printing.md` must match the backend's.
+
 ## Adding a post
 
 Create `content/writing/<slug>.md`:
