@@ -5,7 +5,8 @@
 {% block nav_contact %} aria-current="page"{% endblock nav_contact %}
 
 {% block content %}
-{%- set email = get_section(path="_index.md").extra.contact_email %}
+{%- set home = get_section(path="_index.md") %}
+{%- set email = home.extra.contact_email %}
 {%- set forms = config.extra.forms %}
 <section class="page-intro" aria-labelledby="page-title">
   <h1 id="page-title">{{ page.title }}</h1>
