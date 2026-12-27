@@ -27,3 +27,9 @@ extra_themes = ["highlight/three-three-zero.json"]
 legal_name = "3304813 Nova Scotia Ltd."
 location = "Nova Scotia, Canada"
 kinds = ["Case study", "Technical note", "Essay"]
+
+# The form backend (three3zero/website-backend). Both values are public; fill them in after
+# it is deployed. While either is empty, form pages offer email instead.
+[extra.forms]
+api_url = ""
+turnstile_site_key = ""

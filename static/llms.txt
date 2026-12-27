@@ -14,4 +14,4 @@ What we do:
 ## Pages
 
 - [Home](https://threethreezero.com/): who we are and what we do
-- [Contact](https://threethreezero.com/#contact): write to info@threethreezero.com with a short description of your problem
+- [Contact](https://threethreezero.com/contact/): write to info@threethreezero.com with a short description of your problem

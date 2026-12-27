@@ -55,6 +55,6 @@
 <section class="contact" id="contact" aria-labelledby="touch">
   <h2 id="touch">{{ e.contact_heading }}</h2>
   <p>{{ e.contact_body }}</p>
-  <a class="button" href="mailto:{{ e.contact_email }}">{{ e.contact_button }}</a>
+  <a class="button" href="{{ get_url(path='@/contact.md') }}">{{ e.contact_button }}</a>
 </section>
 {% endblock content %}

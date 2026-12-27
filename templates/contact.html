@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description or config.description }}{% endblock description %}
+{% block nav_contact %} aria-current="page"{% endblock nav_contact %}
+
+{% block content %}
+{%- set email = get_section(path="_index.md").extra.contact_email %}
+{%- set forms = config.extra.forms %}
+<section class="page-intro" aria-labelledby="page-title">
+  <h1 id="page-title">{{ page.title }}</h1>
+  <p class="lede">{{ page.description }}</p>
+</section>
+
+<section class="form-section">
+  {%- if forms.api_url and forms.turnstile_site_key %}
+  <form class="form" method="post" data-contact-form
+        data-endpoint="{{ forms.api_url }}/contact"
+        data-sitekey="{{ forms.turnstile_site_key }}"
+        data-action="contact">
+    <label class="field">
+      <span>Name</span>
+      <input name="name" type="text" autocomplete="name" maxlength="100" required>
+    </label>
+    <label class="field">
+      <span>Email</span>
+      <input name="email" type="email" autocomplete="email" maxlength="254" required>
+    </label>
+    <label class="field">
+      <span>Message</span>
+      <textarea name="message" rows="8" maxlength="5000" required></textarea>
+    </label>
+    <div class="turnstile" data-turnstile></div>
+    <button class="button" type="submit" disabled>Send message</button>
+    <p class="form-status" data-form-status role="status"></p>
+  </form>
+  <noscript><p class="form-note">The form needs JavaScript. Email <a href="mailto:{{ email }}">{{ email }}</a> instead.</p></noscript>
+  <p class="form-note">This form is protected by Cloudflare Turnstile. You can also email <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+  {%- else %}
+  <a class="button" href="mailto:{{ email }}">Email {{ email }}</a>
+  {%- endif %}
+</section>
+{% endblock content %}
+
+{% block scripts %}
+{%- if config.extra.forms.api_url and config.extra.forms.turnstile_site_key %}
+<script type="module" src="{{ get_url(path='js/contact.js', trailing_slash=false, cachebust=true) }}"></script>
+{%- endif %}
+{% endblock scripts %}

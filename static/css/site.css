@@ -352,6 +352,73 @@ button {
   color: var(--muted);
 }
 
+/* Forms */
+.form-section {
+  padding: 40px 0 96px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 560px;
+  font-family: var(--font-sans);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 16px; /* smaller text makes iOS zoom on focus */
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-code);
+}
+.field textarea {
+  resize: vertical;
+}
+.turnstile {
+  min-height: 65px; /* reserve the widget's height to avoid a layout shift */
+}
+button.button {
+  border: 0;
+  cursor: pointer;
+}
+button.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.form-status,
+.form-note {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.form-status[data-kind] {
+  min-height: 1.6em;
+}
+.form-status[data-kind="ok"],
+.form-status[data-kind="error"] {
+  color: var(--fg);
+}
+.form-note a {
+  color: var(--accent);
+}
+
 /* Writing index */
 .page-intro {
   padding: 88px 0 40px;

@@ -1,8 +1,8 @@
 # Three Three Zero website
 
 Static site for [Three Three Zero](https://threethreezero.com), built with [Zola](https://www.getzola.org/).
-Plain HTML and CSS, self-hosted fonts, no third-party requests at runtime. The only JavaScript is the
-small light/dark theme toggle.
+Plain HTML and CSS with self-hosted fonts. JavaScript is limited to the small light/dark theme toggle and
+the form pages, which also load Cloudflare Turnstile, the only third-party request at runtime.
 
 The approved design brief and reference artboards are in [`docs/design/`](docs/design/).
 
@@ -51,6 +51,12 @@ highlight/                  three-colour highlighting theme (keywords, comments,
 static/fonts/               Newsreader, Inter, JetBrains Mono (OFL, latin subset)
 static/llms.txt             summary of the site for AI tools, kept by hand: add new pages here
 ```
+
+## Forms
+
+`/contact/` posts to the API in [`three3zero/website-backend`](https://github.com/three3zero/website-backend).
+After deploying it, set `api_url` and `turnstile_site_key` under `[extra.forms]` in `config.toml`. Until
+then the page offers an email link. `static/js/forms.js` holds the parts any form page can reuse.
 
 ## Adding a post
 
