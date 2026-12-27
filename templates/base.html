@@ -51,6 +51,7 @@
         <a href="{{ writing_url }}"{% block nav_writing %}{% endblock nav_writing %}><span>Writing</span></a>
         {%- endif %}
         <a href="{{ home_url }}#about"><span>About</span></a>
+        <a href="{{ get_url(path='@/3d-printing.md') }}"{% block nav_printing %}{% endblock nav_printing %}><span>3D Printing</span></a>
         <a href="{{ get_url(path='@/contact.md') }}"{% block nav_contact %}{% endblock nav_contact %}><span>Contact</span></a>
         <button class="theme-toggle" type="button" data-theme-toggle hidden aria-label="Switch to dark theme">Dark</button>
       </nav>
